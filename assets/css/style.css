@@ -73,6 +73,13 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; }
 
 .container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
 
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 200;
+  background: var(--gradient); transform-origin: 0 50%; transform: scaleX(0);
+  pointer-events: none;
+}
+
 /* ---------- Background ornaments ---------- */
 .bg-grid {
   position: fixed; inset: 0; z-index: -2; pointer-events: none;
@@ -154,7 +161,19 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; }
   font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -0.03em;
   margin-bottom: 1rem;
 }
-.hero h1 .grad { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 .grad {
+  background: linear-gradient(120deg, #38bdf8, #818cf8 30%, #c084fc 50%, #818cf8 70%, #38bdf8);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 7s ease-in-out infinite;
+}
+[data-theme="light"] .hero h1 .grad {
+  background: linear-gradient(120deg, #0284c7, #4f46e5 30%, #9333ea 50%, #4f46e5 70%, #0284c7);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 7s ease-in-out infinite;
+}
+@keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 .hero-role {
   font-family: var(--font-display); font-size: clamp(1.1rem, 2.4vw, 1.45rem);
   color: var(--text-soft); font-weight: 600; margin-bottom: 1.4rem; min-height: 1.6em;
@@ -196,9 +215,41 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; }
 .section-title { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
 .section-sub { color: var(--text-soft); margin-top: 0.8rem; max-width: 640px; }
 
-/* reveal animation */
+/* reveal animation (stagger handled in JS via setTimeout) */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ---------- 3D tilt + glare (Apple-TV-style cards) ---------- */
+.tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+  position: relative;
+}
+.tilt.tilting.tilting {
+  transition: opacity 0.7s ease; /* keep reveal fade, drop transform easing for live tracking */
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.015);
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow);
+}
+.tilt .glare {
+  content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 65%);
+  opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.tilt.tilting .glare { opacity: 1; }
+[data-theme="light"] .tilt .glare {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(79, 70, 229, 0.08), transparent 65%);
+}
+
+/* ---------- Spotlight border glow (Linear/Vercel-style) ---------- */
+.spot { position: relative; overflow: hidden; }
+.spot::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--glow-1), transparent 70%);
+  opacity: 0; transition: opacity 0.35s; pointer-events: none;
+}
+.spot:hover::before { opacity: 1; }
+.spot > * { position: relative; z-index: 1; }
 
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: 320px 1fr; gap: 3rem; align-items: start; }

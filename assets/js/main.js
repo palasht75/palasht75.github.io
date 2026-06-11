@@ -86,13 +86,12 @@
     type();
   }
 
-  /* ---------- Scroll reveal ---------- */
+  /* ---------- Scroll reveal (staggered within each batch) ---------- */
   const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add("visible");
-        revealObserver.unobserve(e.target);
-      }
+    const incoming = entries.filter(e => e.isIntersecting);
+    incoming.forEach((e, i) => {
+      revealObserver.unobserve(e.target);
+      setTimeout(() => e.target.classList.add("visible"), i * 90);
     });
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
@@ -127,4 +126,86 @@
 
   /* ---------- Footer year ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------- Scroll progress bar ---------- */
+  const progress = document.getElementById("scrollProgress");
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress, { passive: true });
+  updateProgress();
+
+  /* ---------- Pointer-driven effects (skip on touch / reduced motion) ---------- */
+  const finePointer = matchMedia("(pointer: fine)").matches;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (finePointer && !reducedMotion) {
+
+    /* 3D tilt + glare on cards */
+    document.querySelectorAll(".tilt").forEach(card => {
+      const glare = document.createElement("div");
+      glare.className = "glare";
+      card.appendChild(glare);
+
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;   // 0..1
+        const py = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--ry", ((px - 0.5) * 10).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - py) * 8).toFixed(2) + "deg");
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+        card.classList.add("tilting");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("tilting");
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    });
+
+    /* spotlight glow following the cursor on flat cards */
+    document.querySelectorAll(".tl-card, .skill-group, .contact-card, .contact-form-card, .video-card").forEach(el => {
+      el.classList.add("spot");
+      el.addEventListener("pointermove", e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+        el.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+      });
+    });
+
+    /* parallax orbs following the mouse */
+    const orbs = document.querySelectorAll(".orb");
+    let mx = 0, my = 0, ox = 0, oy = 0, rafId = null;
+    window.addEventListener("pointermove", e => {
+      mx = (e.clientX / innerWidth - 0.5);
+      my = (e.clientY / innerHeight - 0.5);
+      if (!rafId) rafId = requestAnimationFrame(driftOrbs);
+    }, { passive: true });
+    function driftOrbs() {
+      ox += (mx - ox) * 0.06;
+      oy += (my - oy) * 0.06;
+      orbs.forEach((orb, i) => {
+        const depth = (i + 1) * 18;
+        orb.style.transform = "translate(" + (-ox * depth) + "px, " + (-oy * depth) + "px)";
+      });
+      if (Math.abs(mx - ox) > 0.001 || Math.abs(my - oy) > 0.001) {
+        rafId = requestAnimationFrame(driftOrbs);
+      } else {
+        rafId = null;
+      }
+    }
+
+    /* magnetic primary buttons */
+    document.querySelectorAll(".btn-primary").forEach(btn => {
+      btn.addEventListener("pointermove", e => {
+        const r = btn.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        btn.style.transform = "translate(" + dx * 0.15 + "px, " + (dy * 0.25 - 2) + "px)";
+      });
+      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+    });
+  }
 })();
