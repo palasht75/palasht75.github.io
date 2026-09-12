@@ -1,453 +1,1023 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Palash Thakur — Software Engineer · AI & Security</title>
-  <meta name="description" content="Palash Thakur — Software engineer in Ottawa focused on scalable backend systems, applied AI, and security. Security Software Developer Co-op at Nokia, MEng at the University of Ottawa.">
-  <meta name="author" content="Palash Thakur">
-  <meta property="og:title" content="Palash Thakur — Software Engineer · AI & Security">
-  <meta property="og:description" content="Backend, applied AI, and security engineering. Nokia · Intuit (via Persistent) · Keycloak contributor · MEng @ uOttawa.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://palasht75.github.io/">
-  <meta property="og:image" content="https://palasht75.github.io/assets/images/avatar-og.png">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="/assets/css/style.css">
-</head>
-<body>
+<!doctype html>
 
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-  <div class="bg-orbs" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-  <div class="bg-grid" aria-hidden="true"></div>
-
-  <!-- ========== NAV ========== -->
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a class="nav-logo" href="#top">palash<span>.thakur</span></a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#opensource">Open Source</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#media">Talks & Media</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
-        <a class="btn btn-primary btn-sm nav-resume" href="/assets/Palash_Thakur_Resume.pdf" target="_blank" rel="noopener">
-          <i class="fas fa-file-arrow-down"></i> Résumé
-        </a>
-        <button class="nav-burger" id="navBurger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
-      </div>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="#070b14" name="theme-color" />
+    <title>Palash Thakur — Engineering, Security &amp; Applied AI</title>
+    <meta
+      content="Palash Thakur: software engineering, security assessment, applied AI, and client delivery. Experience at NRC Canada, Nokia, and Persistent Systems. Projects, open source, talks, and research."
+      name="description"
+    />
+    <meta content="Palash Thakur" name="author" />
+    <link href="https://palasht75.github.io/" rel="canonical" />
+    <meta content="website" property="og:type" />
+    <meta
+      content="Palash Thakur — Engineering, Security &amp; Applied AI"
+      property="og:title"
+    />
+    <meta
+      content="Software engineering, technical risk, and client delivery. Explore my experience, projects, and community work."
+      property="og:description"
+    />
+    <meta content="https://palasht75.github.io/" property="og:url" />
+    <meta
+      content="https://palasht75.github.io/assets/images/social-preview.png"
+      property="og:image"
+    />
+    <meta content="1200" property="og:image:width" />
+    <meta content="630" property="og:image:height" />
+    <meta
+      content="Palash Thakur — software engineering, security, applied AI, and client delivery. Ottawa, Canada."
+      property="og:image:alt"
+    />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="/assets/images/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="/assets/fonts/fonts.css" rel="stylesheet" />
+    <link href="/assets/css/style.css" rel="stylesheet" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark")
+          document.documentElement.dataset.theme = savedTheme;
+      } catch (_) {
+        /* Storage is optional. */
+      }
+    </script>
+    <script defer="" src="/assets/js/main.js"></script>
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient-grid"></div>
+      <div class="ambient-glow glow-cyan"></div>
+      <div class="ambient-glow glow-violet"></div>
     </div>
-  </nav>
-
-  <!-- ========== HERO ========== -->
-  <header class="hero" id="top">
-    <div class="container">
-      <div class="hero-content">
-        <span class="hero-eyebrow"><span class="dot"></span> Available Sep – Dec 2026 · Co-op · Ottawa, Canada</span>
-        <h1>Hi, I'm <span class="grad">Palash Thakur</span></h1>
-        <p class="hero-role"><span id="typed"></span><span class="caret"></span></p>
-        <p class="hero-desc">
-          I build <strong>scalable backend systems</strong> and <strong>applied-AI products</strong> —
-          currently a <strong>Security Software Developer Co-op at Nokia</strong> and an
-          <strong>MEng candidate at the University of Ottawa</strong> (CGPA 9.6/10). Previously, I led backend
-          engineering for Intuit's QuickBooks Finance Agent, serving <strong>1M+ users</strong>.
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg
+      aria-hidden="true"
+      class="icon-library"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="arrow-up-right" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12"></path>
+      </symbol>
+      <symbol id="arrow-right" viewBox="0 0 24 24">
+        <path d="M4 12h16m-6-6 6 6-6 6"></path>
+      </symbol>
+      <symbol id="arrow-down" viewBox="0 0 24 24">
+        <path d="M12 4v13m-5-5 5 5 5-5M5 20h14"></path>
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+        ></path>
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"></path>
+      </symbol>
+      <symbol id="spark" viewBox="0 0 24 24">
+        <path
+          d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"
+        />
+      </symbol>
+      <symbol id="shield" viewBox="0 0 24 24">
+        <path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect height="12" rx="2" width="12" x="8" y="8"></rect>
+        <path d="M15 8V4H4v11h4"></path>
+      </symbol>
+    </svg>
+    <header class="site-header">
+      <nav aria-label="Main navigation" class="nav shell">
+        <a class="wordmark" href="#top"
+          >Palash Thakur<span aria-hidden="true">.</span></a
+        >
+        <div class="nav-links" id="navLinks">
+          <a href="#experience">Experience</a><a href="#projects">Projects</a
+          ><a href="#media">Talks &amp; community</a><a href="#about">About</a
+          ><a href="#contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <button
+            aria-label="Switch to light theme"
+            class="icon-button theme-toggle"
+            hidden=""
+            id="themeToggle"
+          >
+            <svg aria-hidden="true" class="icon theme-moon">
+              <use href="#moon"></use></svg
+            ><svg aria-hidden="true" class="icon theme-sun">
+              <use href="#sun"></use>
+            </svg></button
+          ><a
+            class="nav-resume"
+            href="/assets/Palash_Thakur_Resume.pdf"
+            rel="noopener"
+            target="_blank"
+            >Résumé
+            <svg aria-hidden="true" class="icon">
+              <use href="#arrow-up-right"></use></svg></a
+          ><button
+            aria-controls="navLinks"
+            aria-expanded="false"
+            aria-label="Open navigation menu"
+            class="menu-toggle"
+            hidden=""
+            id="menuToggle"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <section aria-labelledby="hero-title" class="hero shell" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">Software engineering · Security · Applied AI</p>
+          <h1 id="hero-title">Palash Thakur</h1>
+          <p class="hero-lede">
+            I build software, assess technical risk, and help teams make
+            informed decisions.
+          </p>
+          <p class="hero-description">
+            My experience spans backend systems for finance and healthcare, AI
+            and identity security at Nokia, and geospatial research at NRC
+            Canada. Along the way, I’ve led engineers, worked directly with
+            clients, and made technical decisions understandable to the people
+            relying on them.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#experience"
+              >Explore my experience
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-down"></use></svg></a
+            ><a
+              class="text-link"
+              href="/assets/Palash_Thakur_Resume.pdf"
+              rel="noopener"
+              target="_blank"
+              >View résumé
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-up-right"></use></svg
+              ><span class="sr-only"> (PDF, opens in a new tab)</span></a
+            >
+          </div>
+          <div class="hero-links">
+            <a
+              href="https://github.com/palasht75"
+              rel="noopener"
+              target="_blank"
+              >GitHub
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-up-right"></use></svg></a
+            ><a
+              href="https://www.linkedin.com/in/palash-thakur-8b5a34193/"
+              rel="noopener"
+              target="_blank"
+              >LinkedIn
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-up-right"></use></svg></a
+            ><a href="mailto:palasht75@gmail.com"
+              >Email
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-up-right"></use></svg
+            ></a>
+          </div>
+        </div>
+        <aside class="profile">
+          <div class="profile-photo">
+            <img
+              alt="Palash Thakur smiling outside Rogers Stadium"
+              fetchpriority="high"
+              height="1600"
+              sizes="(max-width: 600px) 150px, (max-width: 900px) 205px, 280px"
+              src="/assets/images/palash-thakur.webp"
+              srcset="
+                /assets/images/palash-thakur-600.webp  600w,
+                /assets/images/palash-thakur.webp     1200w
+              "
+              width="1200"
+            />
+          </div>
+          <div class="profile-caption">
+            <span class="location">Ottawa, Canada</span>
+            <p>MEng candidate<br />University of Ottawa</p>
+          </div>
+        </aside>
+      </section>
+      <div class="current-role shell">
+        <span class="current-label"
+          ><span class="status-dot"></span> Currently</span
+        >
+        <p>
+          <strong>Geospatial Data Scientist Co-op</strong> at National Research
+          Council Canada
         </p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#projects"><i class="fas fa-rocket"></i> Explore My Work</a>
-          <a class="btn btn-ghost" href="/assets/Palash_Thakur_Resume.pdf" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down"></i> Download Résumé</a>
-        </div>
-        <div class="hero-socials">
-          <a class="social-pill" href="https://github.com/palasht75" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a class="social-pill" href="https://www.linkedin.com/in/palash-thakur-8b5a34193/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a class="social-pill" href="mailto:palasht75@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat"><div class="stat-num" data-count="4" data-suffix="+">0</div><div class="stat-label">Years of experience</div></div>
-          <div class="stat"><div class="stat-num" data-count="1" data-suffix="M+">0</div><div class="stat-label">Users served at Intuit</div></div>
-          <div class="stat"><div class="stat-num" data-count="8" data-suffix="K+">0</div><div class="stat-label">Students mentored</div></div>
-          <div class="stat"><div class="stat-num" data-count="2" data-suffix="">0</div><div class="stat-label">Peer-reviewed papers</div></div>
-        </div>
+        <a aria-label="Read about my work at NRC" href="#nrc"
+          >More about the work
+          <svg aria-hidden="true" class="icon">
+            <use href="#arrow-up-right"></use></svg
+        ></a>
       </div>
-    </div>
-  </header>
-
-  <main>
-
-    <!-- ========== ABOUT ========== -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-kicker">About</p>
-          <h2 class="section-title">Engineer at the intersection of <em>scale, AI, and security</em></h2>
+      <section
+        aria-labelledby="experience-title"
+        class="section shell"
+        id="experience"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Professional experience</p>
+            <h2 id="experience-title">
+              The work and the responsibility behind it.
+            </h2>
+          </div>
+          <p>
+            A few examples of how I connect implementation, evidence, and
+            delivery.
+          </p>
         </div>
-        <div class="about-grid">
-          <div class="about-photo-wrap reveal">
-            <div class="about-photo">
-              <img src="/assets/images/avatar.webp" alt="Palash Thakur">
+        <div class="experience-list">
+          <article class="experience-entry" id="nrc">
+            <div class="experience-context">
+              <span class="org-label" data-initials="NR">NRC Canada</span>
+              <p>Geospatial Data Scientist Co-op</p>
+              <span class="experience-date">Sep 2026 — Present</span
+              ><span class="field-label">Public sector research</span>
             </div>
-            <div class="about-badges">
-              <div class="about-badge"><i class="fas fa-location-dot"></i> Ottawa, ON, Canada</div>
-              <div class="about-badge"><i class="fas fa-graduation-cap"></i> MEng ECE @ uOttawa · CGPA 9.6/10</div>
-              <div class="about-badge"><i class="fas fa-shield-halved"></i> Security Software Dev @ Nokia</div>
-              <div class="about-badge"><i class="fas fa-calendar-check"></i> Open to Sep–Dec 2026 co-op</div>
-            </div>
-          </div>
-          <div class="about-text reveal">
-            <p class="lede">
-              I'm a software engineer with 4+ years of experience designing cloud-native backend services
-              and production AI systems for finance, healthcare, and telecom security.
-            </p>
-            <p>
-              At <strong>Nokia</strong>, I work on security software — building a lightweight In-Service Upgrade and
-              rollback system (35% lower resource usage, 40% faster upgrades), assessing vulnerabilities across
-              product components, and creating agentic-AI workflow automations that cut triage and investigation
-              effort by 30–40% across security engineering teams.
-            </p>
-            <p>
-              Before that, I spent nearly four years at <strong>Persistent Systems</strong> as a Senior Software Engineer,
-              where I led a team of three delivering backend services for <strong>Intuit's QuickBooks Finance Agent</strong>
-              (1M+ customers), cut high-traffic API response times by 66%, and built NLP and ML pipelines for
-              healthcare clients including <strong>Harvard Medical School</strong> and Connxus HIE.
-            </p>
-            <p>
-              Outside of work, I contribute upstream to <strong>Keycloak</strong> (IAM), publish open-source Python tooling
-              featured by the <strong>National Library of Medicine</strong>, and have mentored 8K+ students through
-              Google Cloud developer community programs.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+            <div class="experience-content">
+              <h3>Making satellite data useful to decision-makers</h3>
+              <p>
+                At NRC’s Ocean, Coastal and River Engineering Research Centre, I
+                process RADARSAT/SAR imagery in Python for freshwater ice
+                mapping. I’m also building web-based visualizations of river ice
+                and winter road networks so non-specialist federal stakeholders
+                can interpret the analysis.
+              </p>
 
-    <!-- ========== EXPERIENCE ========== -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-kicker">Career</p>
-          <h2 class="section-title">Experience & Education</h2>
-        </div>
-        <div class="timeline">
-
-          <div class="tl-item reveal">
-            <div class="tl-dot"></div>
-            <div class="tl-card">
-              <div class="tl-meta"><span class="tl-when">MAY 2026 – PRESENT</span><span class="tl-where">Ottawa, Canada</span></div>
-              <h3>Security Software Developer Co-op</h3>
-              <p class="tl-org">Nokia</p>
-              <ul>
-                <li>Built a lightweight <strong>In-Service Upgrade (ISU) & rollback</strong> system — 35% less upgrade-time resource usage, 40% faster execution, 50% faster rollback recovery.</li>
-                <li>Shipped <strong>AI workflow automations</strong> for security teams, cutting repetitive triage and investigation effort by 30–40%.</li>
-                <li>Developed an <strong>AI assistant</strong> connecting JIRA, Confluence, codebases, and docs — reducing legacy-code investigation time by 25%+.</li>
-                <li>Assessed <strong>vulnerabilities</strong> across product components: exploitability, affected code paths, and remediation.</li>
-                <li>Created reusable <strong>agentic AI skills</strong> adopted across 5+ security engineering workflows.</li>
-              </ul>
+              <div class="tags">
+                <span>Python</span><span>Geospatial analysis</span
+                ><span>Data visualization</span>
+              </div>
             </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-dot"></div>
-            <div class="tl-card">
-              <div class="tl-meta"><span class="tl-when">SEP 2025 – APR 2027</span><span class="tl-where">Ottawa, Canada</span></div>
-              <h3>MEng, Electrical & Computer Engineering</h3>
-              <p class="tl-org">University of Ottawa</p>
-              <ul>
-                <li>CGPA <strong>9.60 / 10.00</strong> — focus on design of scalable intelligent systems.</li>
-              </ul>
+          </article>
+          <article class="experience-entry" id="nokia">
+            <div class="experience-context">
+              <span class="org-label" data-initials="N">Nokia</span>
+              <p>Security Software Developer Co-op</p>
+              <span class="experience-date">May — Aug 2026</span
+              ><span class="field-label"
+                >Applied AI &amp; platform security</span
+              >
             </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-dot"></div>
-            <div class="tl-card">
-              <div class="tl-meta"><span class="tl-when">DEC 2021 – AUG 2025</span><span class="tl-where">India · Clients: Intuit, Connxus HIE, Harvard Medical School</span></div>
-              <h3>Senior Software Engineer</h3>
-              <p class="tl-org">Persistent Systems</p>
-              <ul>
-                <li>Led a team of <strong>3 engineers</strong> delivering backend services for QuickBooks Finance Agent — <strong>1M+ customers</strong>.</li>
-                <li>Optimized high-traffic REST endpoints, cutting average response time by <strong>66%</strong> for QuickBooks Pro users.</li>
-                <li>Delivered FastAPI services connecting React UIs to LLM endpoints for an AI-assist chatbot at <strong>~10k calls/hr</strong>.</li>
-                <li>Raised automated test coverage to <strong>99%</strong>, reducing post-release defects by 70%; improved PostgreSQL performance by 40%.</li>
-                <li>Built <strong>NLP, UMLS, and ML pipelines</strong> for EMR extraction and clinical research, plus AWS HealthLake workflows.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-dot"></div>
-            <div class="tl-card">
-              <div class="tl-meta"><span class="tl-when">AUG 2018 – MAY 2022</span><span class="tl-where">Nagpur, India</span></div>
-              <h3>BE, Electronics Engineering · Minor in Computer Science</h3>
-              <p class="tl-org">Shri Ramdeobaba College of Engineering and Management</p>
-              <ul>
-                <li>CGPA <strong>9.30 / 10.00</strong> · Best Paper Award at ICESC-2020 for traffic-sign detection research.</li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== PROJECTS ========== -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-kicker">Selected Work</p>
-          <h2 class="section-title">Projects</h2>
-          <p class="section-sub">Open-source libraries, applied-AI prototypes, and production tooling. Click any card to view the repository.</p>
-        </div>
-        <div class="project-grid">
-
-          <a class="project-card reveal tilt" href="https://github.com/palasht75/LeaseCheck-Multi-Shot-RAG" target="_blank" rel="noopener">
-            <div class="project-thumb"><img src="/assets/images/art-leasecheck.svg" alt="LeaseCheck — multi-shot RAG clause auditor" loading="lazy"></div>
-            <div class="project-body">
-              <div class="project-top"><h3>LeaseCheck — RAG Clause Auditor</h3><i class="fas fa-arrow-up-right-from-square"></i></div>
-              <p>Flags illegal or unfair clauses in Canadian residential leases with cited statute snippets. GPT-4o mini + FAISS, function-calling legality checker, Streamlit chat UI, and a scheduled GitHub Action that rebuilds the vector index from updated statutes.</p>
-              <div class="tag-row"><span class="tag">RAG</span><span class="tag">FAISS</span><span class="tag">GPT-4o</span><span class="tag">Function Calling</span><span class="tag">Streamlit</span></div>
-            </div>
-          </a>
-
-          <a class="project-card reveal tilt" href="https://github.com/palasht75/llm-evidence-summarizer" target="_blank" rel="noopener">
-            <div class="project-thumb"><img src="/assets/images/art-summarizer.svg" alt="Explainable LLM Evidence Summarizer" loading="lazy"></div>
-            <div class="project-body">
-              <div class="project-top"><h3>Explainable LLM Evidence Summarizer</h3><i class="fas fa-arrow-up-right-from-square"></i></div>
-              <p>Audit-friendly summarization toolkit that outputs bullets with sentence-level evidence IDs for full traceability. Dual cloud/local backends with a CLI, Python API, and Streamlit demo.</p>
-              <div class="tag-row"><span class="tag">LLM</span><span class="tag">Explainability</span><span class="tag">CLI</span><span class="tag">Python API</span><span class="tag">CI/CD</span></div>
-            </div>
-          </a>
-
-          <a class="project-card reveal tilt" href="https://github.com/palasht75/umls-python-client" target="_blank" rel="noopener">
-            <div class="project-thumb"><img src="/assets/images/art-umls.svg" alt="UMLS Python Client" loading="lazy"></div>
-            <div class="project-body">
-              <div class="project-top"><h3>UMLS Python Client</h3><i class="fas fa-arrow-up-right-from-square"></i></div>
-              <p>Published PyPI package that simplifies integration with UMLS REST APIs through a modular, developer-friendly interface. Featured on the National Library of Medicine's UMLS community resources page.</p>
-              <div class="tag-row"><span class="tag">Python</span><span class="tag">PyPI</span><span class="tag">Healthcare NLP</span><span class="tag">REST APIs</span></div>
-            </div>
-          </a>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== OPEN SOURCE ========== -->
-    <section class="section" id="opensource">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-kicker">Community</p>
-          <h2 class="section-title">Open-Source Contributions</h2>
-        </div>
-        <div class="oss-grid">
-
-          <div class="oss-card reveal tilt">
-            <div class="oss-icon"><i class="fas fa-key"></i></div>
-            <h3>Keycloak — Identity & Access Management</h3>
-            <p>Upstream contributions to one of the most widely used open-source IAM platforms: improved OIDC token-introspection client-authentication error handling, Admin Console timestamp display, and HMAC terminology.</p>
-            <div class="oss-links">
-              <a class="oss-link" href="https://github.com/keycloak/keycloak/pull/48945" target="_blank" rel="noopener"><i class="fas fa-code-pull-request"></i> PR #48945</a>
-              <a class="oss-link" href="https://github.com/keycloak/keycloak/pull/49031" target="_blank" rel="noopener"><i class="fas fa-code-pull-request"></i> PR #49031</a>
-              <a class="oss-link" href="https://github.com/keycloak/keycloak/pull/48988" target="_blank" rel="noopener"><i class="fas fa-code-pull-request"></i> PR #48988</a>
-            </div>
-          </div>
-
-          <div class="oss-card reveal tilt">
-            <div class="oss-icon"><i class="fas fa-box-open"></i></div>
-            <h3>umls-python-client — Published Package</h3>
-            <p>Authored and maintain a Python package for the UMLS REST APIs, recognized by the U.S. National Library of Medicine and listed on its official UMLS community resources page.</p>
-            <div class="oss-links">
-              <a class="oss-link" href="https://github.com/palasht75/umls-python-client" target="_blank" rel="noopener"><i class="fab fa-github"></i> Repository</a>
-              <a class="oss-link" href="https://pypi.org/project/umls-python-client/" target="_blank" rel="noopener"><i class="fab fa-python"></i> PyPI</a>
-              <a class="oss-link" href="https://www.nlm.nih.gov/research/umls/implementation_resources/community/index.html" target="_blank" rel="noopener"><i class="fas fa-award"></i> NLM Feature</a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== SKILLS ========== -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-kicker">Toolbox</p>
-          <h2 class="section-title">Skills & Technologies</h2>
-        </div>
-        <div class="skills-grid">
-          <div class="skill-group reveal">
-            <h3><i class="fas fa-code"></i> Languages & Backend</h3>
-            <div class="skill-chips">
-              <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Bash</span>
-              <span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">REST APIs</span>
-              <span class="chip">Microservices</span><span class="chip">Splunk</span>
-            </div>
-          </div>
-          <div class="skill-group reveal">
-            <h3><i class="fas fa-cloud"></i> Cloud & Infrastructure</h3>
-            <div class="skill-chips">
-              <span class="chip">AWS (EC2, RDS, S3, Lambda)</span><span class="chip">Docker</span><span class="chip">Kubernetes</span>
-              <span class="chip">Helm</span><span class="chip">Terraform</span><span class="chip">Nginx</span><span class="chip">Linux</span>
-            </div>
-          </div>
-          <div class="skill-group reveal">
-            <h3><i class="fas fa-robot"></i> AI & Machine Learning</h3>
-            <div class="skill-chips">
-              <span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">FAISS</span>
-              <span class="chip">Agentic Workflows</span><span class="chip">NLP</span><span class="chip">Prompt Engineering</span>
-            </div>
-          </div>
-          <div class="skill-group reveal">
-            <h3><i class="fas fa-shield-halved"></i> Security</h3>
-            <div class="skill-chips">
-              <span class="chip">IAM</span><span class="chip">AuthN / AuthZ</span><span class="chip">TLS</span>
-              <span class="chip">Secrets Handling</span><span class="chip">Hashing</span><span class="chip">Network Security</span>
-            </div>
-          </div>
-          <div class="skill-group reveal">
-            <h3><i class="fas fa-database"></i> Datastores & Testing</h3>
-            <div class="skill-chips">
-              <span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span>
-              <span class="chip">Pytest</span><span class="chip">Integration Testing</span><span class="chip">Load Testing</span>
-            </div>
-          </div>
-          <div class="skill-group reveal">
-            <h3><i class="fas fa-toolbox"></i> Tooling & Frontend</h3>
-            <div class="skill-chips">
-              <span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span>
-              <span class="chip">Jenkins</span><span class="chip">React</span><span class="chip">Streamlit</span><span class="chip">Graphviz</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== TALKS & MEDIA ========== -->
-    <section class="section" id="media">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-kicker">Spotlight</p>
-          <h2 class="section-title">Talks, Media & Publications</h2>
-        </div>
-
-        <div class="media-grid">
-          <div class="video-card reveal">
-            <div class="video-frame">
-              <iframe src="https://www.youtube-nocookie.com/embed/tGOLaD2Zu2c?rel=0&modestbranding=1"
-                      title="Google Cloud Hackathon Winning Demo" loading="lazy" allowfullscreen></iframe>
-            </div>
-            <div class="video-caption">
-              <strong>Google Cloud Hackathon — 1st Place 🏆</strong>
-              <span>Invited to Google's office to record the winning demo — 7.8K+ views</span>
-            </div>
-          </div>
-          <div class="video-card reveal">
-            <div class="video-frame">
-              <iframe src="https://www.youtube-nocookie.com/embed/od_AkgvJqq4?rel=0&modestbranding=1"
-                      title="GEMS Mentorship — Persistent Systems" loading="lazy" allowfullscreen></iframe>
-            </div>
-            <div class="video-caption">
-              <strong>GEMS Mentorship — Persistent Systems</strong>
-              <span>Onboarding insights for new engineers</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="pub-grid">
-          <a class="pub-card reveal" href="https://bbrc.in/wp-content/uploads/2021/03/13_14-SPL-Galley-proof-115.pdf" target="_blank" rel="noopener">
-            <div class="pub-icon"><i class="fas fa-file-lines"></i></div>
-            <div><h4>Traffic-Sign Detection for Driverless Cars</h4><p>Best Paper Award · ICESC-2020 · BioScience Biotechnology Research Communications</p></div>
-          </a>
-          <a class="pub-card reveal" href="https://link.springer.com/chapter/10.1007/978-981-19-8865-3_41" target="_blank" rel="noopener">
-            <div class="pub-icon"><i class="fas fa-file-lines"></i></div>
-            <div><h4>Multimodal Emotion Recognition System</h4><p>Springer LNEE 992 · ICMEET-2023</p></div>
-          </a>
-          <a class="pub-card reveal" href="https://www.nlm.nih.gov/research/umls/implementation_resources/community/index.html" target="_blank" rel="noopener">
-            <div class="pub-icon"><i class="fas fa-award"></i></div>
-            <div><h4>UMLS Community Contribution</h4><p>Featured by the U.S. National Library of Medicine</p></div>
-          </a>
-        </div>
-
-        <div class="honor-row">
-          <div class="honor reveal"><i class="fas fa-trophy"></i><div><strong>Google Cloud Hackathon Winner</strong><span>1st place — "Next Big Thing" Hackathon</span></div></div>
-          <div class="honor reveal"><i class="fas fa-microphone"></i><div><strong>Google Cloud APAC Speaker</strong><span>Young-developer keynote at #HumBanayenge, Google Cloud India</span></div></div>
-          <div class="honor reveal"><i class="fas fa-medal"></i><div><strong>Best Paper Award</strong><span>ICESC-2020 — traffic-sign detection research</span></div></div>
-          <div class="honor reveal"><i class="fas fa-people-group"></i><div><strong>Mentorship at Scale</strong><span>8K+ students via Google Cloud community · 200+ undergrads at RCOEM</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== CONTACT ========== -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-kicker">Contact</p>
-          <h2 class="section-title">Let's build something together</h2>
-          <p class="section-sub">Open to co-op roles (Sep–Dec 2026), research collaborations, and conversations about backend, AI, and security engineering.</p>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-card reveal">
-            <h3>Say hello 👋</h3>
-            <p>The fastest way to reach me is email or LinkedIn — I usually reply within a day.</p>
-            <div class="contact-list">
-              <a class="contact-item" href="mailto:palasht75@gmail.com"><i class="fas fa-envelope"></i> palasht75@gmail.com</a>
-              <a class="contact-item" href="https://www.linkedin.com/in/palash-thakur-8b5a34193/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
-              <a class="contact-item" href="https://github.com/palasht75" target="_blank" rel="noopener"><i class="fab fa-github"></i> github.com/palasht75</a>
-              <span class="contact-item" style="cursor: default;"><i class="fas fa-location-dot"></i> Ottawa, ON, Canada (UTC−4)</span>
-            </div>
-          </div>
-          <div class="contact-form-card reveal">
-            <h3>Drop me a line</h3>
-            <form action="https://formspree.io/f/xldnkobz" method="POST">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="name">Name</label>
-                  <input type="text" id="name" name="name" placeholder="Your name" required>
+            <div class="experience-content">
+              <h3>Applied AI, grounded in secure systems</h3>
+              <div class="work-streams">
+                <div class="work-stream">
+                  <h4 class="stream-label">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#spark"></use>
+                    </svg>
+                    Applied AI
+                  </h4>
+                  <p>
+                    I designed retrieval and model routing for an internal
+                    root-cause-analysis agent. Our team’s solution was judged
+                    the most cost-effective submission in a company-wide AI
+                    initiative. A separate engineering assistant reduced
+                    legacy-code investigation time by <strong>25%+</strong>.
+                  </p>
                 </div>
-                <div class="form-group">
-                  <label for="email">Email</label>
-                  <input type="email" id="email" name="_replyto" placeholder="you@example.com" required>
+                <div class="work-stream">
+                  <h4 class="stream-label">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#shield"></use>
+                    </svg>
+                    Security &amp; resilience
+                  </h4>
+                  <p>
+                    I assessed vulnerability impact using product context,
+                    upstream fixes, and exploitability evidence. I then built an
+                    agent-assisted workflow for releases with thousands of
+                    findings, recording evidence and decisions in Jira. I also
+                    implemented upgrade and rollback for a Keycloak identity
+                    platform.
+                  </p>
                 </div>
               </div>
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" placeholder="What would you like to talk about?" required></textarea>
+              <details class="work-detail">
+                <summary>
+                  How I approached the work <span aria-hidden="true">+</span>
+                </summary>
+                <div>
+                  <p>
+                    The AI work connected engineering context with retrieval and
+                    cost-aware model routing. The separate assistant brought
+                    together Jira, Confluence, code, and documentation to
+                    support investigations.
+                  </p>
+                  <p>
+                    I performed vulnerability assessments manually before
+                    automating repetitive steps. For the identity platform, I
+                    tested in-service upgrade, configuration changes, and
+                    recovery across Kubernetes and Helm environments.
+                  </p>
+                </div>
+              </details>
+              <div class="tags">
+                <span>AI agents</span><span>Retrieval &amp; model routing</span
+                ><span>IAM / Keycloak</span><span>Kubernetes</span>
               </div>
-              <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-              <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
-              <small class="form-note">Powered by Formspree — you'll get a confirmation email.</small>
-            </form>
+            </div>
+          </article>
+          <article class="experience-entry" id="persistent">
+            <div class="experience-context">
+              <span class="org-label" data-initials="PS"
+                >Persistent Systems</span
+              >
+              <p>Senior Software Engineer</p>
+              <span class="experience-date">Dec 2021 — Aug 2025</span
+              ><span class="field-label"
+                >Financial services &amp; healthcare</span
+              >
+            </div>
+            <div class="experience-content">
+              <h3>Backend delivery, with direct client responsibility</h3>
+              <p>
+                I led three engineers delivering backend services for Intuit’s
+                QuickBooks Finance Agent and served as a direct technical
+                contact across three client engagements. My work also included
+                APIs and AWS data workflows for Connxus HIE and Harvard Medical
+                School, connecting engineering decisions to client requirements
+                and release quality.
+              </p>
+              <div class="outcomes">
+                <div>
+                  <strong>66%</strong
+                  ><span
+                    >lower average response time on high-traffic REST
+                    endpoints</span
+                  >
+                </div>
+                <div>
+                  <strong>99%</strong
+                  ><span
+                    >automated test coverage, contributing to fewer post-release
+                    defects</span
+                  >
+                </div>
+              </div>
+              <details class="work-detail">
+                <summary>
+                  More on the systems <span aria-hidden="true">+</span>
+                </summary>
+                <div>
+                  <p>
+                    Built Python REST APIs, FastAPI services, and AWS workflows,
+                    including HealthLake, NLP, and UMLS integrations. I also
+                    served as the primary DBA point of contact and delivered
+                    chatbot services handling approximately 10K calls/hour.
+                  </p>
+                  <p>
+                    The QuickBooks Finance Agent work supported a product
+                    designed to serve more than one million customers.
+                  </p>
+                </div>
+              </details>
+              <div class="tags">
+                <span>Python / FastAPI</span><span>AWS</span
+                ><span>PostgreSQL</span><span>Client delivery</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section
+        aria-labelledby="projects-title"
+        class="section section-tinted"
+        id="projects"
+      >
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Projects &amp; tools</p>
+              <h2 id="projects-title">Problems I’ve explored in code.</h2>
+            </div>
+            <p>
+              Independent tools and team research, with source code you can
+              inspect.
+            </p>
+          </div>
+          <div class="project-grid">
+            <article class="project-card">
+              <div class="project-top">
+                <span class="project-category">Developer tooling</span
+                ><span class="project-type">Independent project</span>
+              </div>
+              <h3>
+                <a
+                  href="https://github.com/palasht75/dunnit"
+                  rel="noopener"
+                  target="_blank"
+                  >Dunnit
+                  <svg aria-hidden="true" class="icon">
+                    <use href="#arrow-up-right"></use></svg
+                ></a>
+              </h3>
+              <p class="project-subtitle">
+                Verification for AI-assisted code changes.
+              </p>
+              <p>
+                Runs repository-defined checks and inspects changes for weakened
+                tests, protected-file edits, and incomplete verification. CI
+                policies come from a trusted base commit, so a change cannot
+                quietly rewrite its own requirements.
+              </p>
+              <p class="project-focus">
+                <strong>Focus:</strong> verification design, evidence, and CI
+                integration.
+              </p>
+              <div class="project-footer">
+                <span>Python · CI/CD</span
+                ><a
+                  class="text-link"
+                  href="https://github.com/palasht75/dunnit"
+                  rel="noopener"
+                  target="_blank"
+                  >View source
+                  <svg aria-hidden="true" class="icon">
+                    <use href="#arrow-up-right"></use></svg
+                ></a>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-top">
+                <span class="project-category">Healthcare data</span
+                ><span class="project-type">Published package</span>
+              </div>
+              <h3>
+                <a
+                  href="https://github.com/palasht75/umls-python-client"
+                  rel="noopener"
+                  target="_blank"
+                  >UMLS Python Client
+                  <svg aria-hidden="true" class="icon">
+                    <use href="#arrow-up-right"></use></svg
+                ></a>
+              </h3>
+              <p class="project-subtitle">
+                Making clinical terminology easier to work with.
+              </p>
+              <p>
+                A Python client for UMLS REST APIs, built for healthcare and
+                clinical data workflows. Published on PyPI and listed in the
+                National Library of Medicine’s UMLS community resources.
+              </p>
+              <p class="project-focus">
+                <strong>Focus:</strong> API integration and reusable developer
+                tooling.
+              </p>
+              <div class="project-footer">
+                <a
+                  class="text-link"
+                  href="https://pypi.org/project/umls-python-client/"
+                  rel="noopener"
+                  target="_blank"
+                  >PyPI
+                  <svg aria-hidden="true" class="icon">
+                    <use href="#arrow-up-right"></use></svg></a
+                ><a
+                  class="text-link"
+                  href="https://www.nlm.nih.gov/research/umls/implementation_resources/community/index.html"
+                  rel="noopener"
+                  target="_blank"
+                  >NLM listing
+                  <svg aria-hidden="true" class="icon">
+                    <use href="#arrow-up-right"></use></svg></a
+                ><a
+                  class="text-link"
+                  href="https://palasht75.github.io/umls-python-client-homepage/"
+                  rel="noopener"
+                  target="_blank"
+                  >Docs
+                  <svg aria-hidden="true" class="icon">
+                    <use href="#arrow-up-right"></use></svg
+                ></a>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-top">
+                <span class="project-category">Applied AI</span
+                ><span class="project-type">Prototype</span>
+              </div>
+              <h3>
+                <a
+                  href="https://github.com/palasht75/LeaseCheck-Multi-Shot-RAG"
+                  rel="noopener"
+                  target="_blank"
+                  >LeaseCheck
+                  <svg aria-hidden="true" class="icon">
+                    <use href="#arrow-up-right"></use></svg
+                ></a>
+              </h3>
+              <p class="project-subtitle">
+                Lease-clause assessments with source citations.
+              </p>
+              <p>
+                Retrieves relevant Canadian statutes with FAISS and uses GPT-4o
+                mini to produce cited assessments. A scheduled workflow
+                refreshes the statute index, connecting the generated
+                explanation to its supporting material.
+              </p>
+              <p class="project-focus">
+                <strong>Focus:</strong> retrieval, traceability, and evidence
+                maintenance.
+              </p>
+              <div class="project-footer">
+                <span>Python · RAG · FAISS</span
+                ><a
+                  class="text-link"
+                  href="https://github.com/palasht75/LeaseCheck-Multi-Shot-RAG"
+                  rel="noopener"
+                  target="_blank"
+                  >View source
+                  <svg aria-hidden="true" class="icon">
+                    <use href="#arrow-up-right"></use></svg
+                ></a>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-top">
+                <span class="project-category">Decision modeling</span
+                ><span class="project-type">Team research</span>
+              </div>
+              <h3>
+                <a
+                  href="https://github.com/palasht75/ems-dispatch-fairness-rl"
+                  rel="noopener"
+                  target="_blank"
+                  >EMS Dispatch &amp; Rebalancing
+                  <svg aria-hidden="true" class="icon">
+                    <use href="#arrow-up-right"></use></svg
+                ></a>
+              </h3>
+              <p class="project-subtitle">
+                Evaluating efficiency alongside fairness.
+              </p>
+              <p>
+                A Montreal emergency-services simulator built with two
+                teammates. Reinforcement-learning rebalancing reduced the
+                fairness gap by 12.7% against a heuristic baseline in the
+                simulation, with reproducible evaluation artifacts.
+              </p>
+              <p class="project-focus">
+                <strong>Focus:</strong> operational tradeoffs and measurable
+                comparisons.
+              </p>
+              <div class="project-footer">
+                <span>Python · Reinforcement learning</span
+                ><a
+                  class="text-link"
+                  href="https://github.com/palasht75/ems-dispatch-fairness-rl"
+                  rel="noopener"
+                  target="_blank"
+                  >View source
+                  <svg aria-hidden="true" class="icon">
+                    <use href="#arrow-up-right"></use></svg
+                ></a>
+              </div>
+            </article>
+          </div>
+          <div class="more-projects">
+            <p>
+              Also built:
+              <a
+                href="https://github.com/palasht75/llm-evidence-summarizer"
+                rel="noopener"
+                target="_blank"
+                >LLM Evidence Summarizer
+                <svg aria-hidden="true" class="icon">
+                  <use href="#arrow-up-right"></use></svg></a
+              ><span> — summaries linked to sentence-level evidence.</span>
+            </p>
+            <a
+              class="text-link"
+              href="https://github.com/palasht75?tab=repositories"
+              rel="noopener"
+              target="_blank"
+              >All repositories
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-up-right"></use></svg
+            ></a>
+          </div>
+          <div class="opensource-block" id="opensource">
+            <div>
+              <p class="eyebrow">Upstream contributions</p>
+              <h3>Keycloak</h3>
+              <p>
+                Contributions to identity and access management, with the
+                implementation and review history available in each pull
+                request.
+              </p>
+            </div>
+            <div class="contribution-list">
+              <a
+                href="https://github.com/keycloak/keycloak/pull/48945"
+                rel="noopener"
+                target="_blank"
+                ><span class="pr-number">#48945</span
+                ><strong>OIDC introspection authentication errors</strong
+                ><span class="badge">Merged</span
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#arrow-up-right"></use></svg></a
+              ><a
+                href="https://github.com/keycloak/keycloak/pull/49031"
+                rel="noopener"
+                target="_blank"
+                ><span class="pr-number">#49031</span
+                ><strong>Readable Admin Console timestamps</strong
+                ><span class="badge">Merged</span
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#arrow-up-right"></use></svg></a
+              ><a
+                href="https://github.com/keycloak/keycloak/pull/48988"
+                rel="noopener"
+                target="_blank"
+                ><span class="pr-number">#48988</span
+                ><strong>Accurate HMAC terminology</strong
+                ><span class="badge badge-neutral">Open</span
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#arrow-up-right"></use></svg
+              ></a>
+              <p class="status-date">
+                Status checked September 2026 · Links show the latest activity.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Palash Thakur · Designed & built from scratch with <span>HTML + CSS + JavaScript</span></p>
-      <div class="footer-socials">
-        <a class="social-pill" href="https://github.com/palasht75" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a class="social-pill" href="https://www.linkedin.com/in/palash-thakur-8b5a34193/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <a class="social-pill" href="mailto:palasht75@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-      </div>
-    </div>
-  </footer>
-
-  <button id="backTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
-
-  <script src="/assets/js/main.js"></script>
-</body>
+      </section>
+      <section aria-labelledby="media-title" class="section shell" id="media">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Talks &amp; community</p>
+            <h2 id="media-title">Sharing the work is part of the work.</h2>
+          </div>
+          <p>
+            Technical storytelling, mentoring, and learning with other
+            developers.
+          </p>
+        </div>
+        <p class="community-intro">
+          Through Google Cloud community videos, I’ve reached 8K+ students. I’ve
+          also trained 200+ undergraduates through technical sessions and mock
+          interviews, and mentored new engineers at Persistent Systems.
+        </p>
+        <div class="video-grid">
+          <article class="video-card">
+            <div
+              class="video-player"
+              data-video-id="tGOLaD2Zu2c"
+              data-video-title="HumBanayenge — Team Zacharias, Google Cloud APAC"
+            >
+              <a
+                aria-label="Watch the Google Cloud Team Zacharias video on YouTube"
+                class="video-poster"
+                href="https://www.youtube.com/watch?v=tGOLaD2Zu2c"
+                rel="noopener"
+                target="_blank"
+                ><img
+                  alt="Team Zacharias in the Google Cloud HumBanayenge video"
+                  height="720"
+                  loading="lazy"
+                  src="/assets/images/google-cloud-talk.jpg"
+                  width="1280"
+                /><span aria-hidden="true" class="play-icon">▶</span
+                ><span aria-hidden="true" class="play-label"
+                  >Watch video</span
+                ></a
+              >
+            </div>
+            <div class="video-caption">
+              <p class="eyebrow">Google Cloud APAC</p>
+              <h3>#HumBanayenge: Team Zacharias</h3>
+              <p>
+                Our story as the winning team in Google Cloud’s Next Big Thing
+                Hackathon.
+              </p>
+              <a
+                class="text-link"
+                href="https://www.youtube.com/watch?v=tGOLaD2Zu2c"
+                rel="noopener"
+                target="_blank"
+                >Watch on YouTube
+                <svg aria-hidden="true" class="icon">
+                  <use href="#arrow-up-right"></use></svg
+              ></a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div
+              class="video-player"
+              data-video-id="od_AkgvJqq4"
+              data-video-title="Palash Thakur — GEMS mentorship, Persistent Systems"
+            >
+              <a
+                aria-label="Watch the Persistent Systems mentorship video on YouTube"
+                class="video-poster"
+                href="https://www.youtube.com/watch?v=od_AkgvJqq4"
+                rel="noopener"
+                target="_blank"
+                ><img
+                  alt="Palash Thakur in the Persistent Systems mentorship video"
+                  height="720"
+                  loading="lazy"
+                  src="/assets/images/persistent-mentorship.jpg"
+                  width="1280"
+                /><span aria-hidden="true" class="play-icon">▶</span
+                ><span aria-hidden="true" class="play-label"
+                  >Watch video</span
+                ></a
+              >
+            </div>
+            <div class="video-caption">
+              <p class="eyebrow">Persistent Systems</p>
+              <h3>GEMS mentorship</h3>
+              <p>
+                Sharing experience and onboarding insights with engineers
+                starting their careers.
+              </p>
+              <a
+                class="text-link"
+                href="https://www.youtube.com/watch?v=od_AkgvJqq4"
+                rel="noopener"
+                target="_blank"
+                >Watch on YouTube
+                <svg aria-hidden="true" class="icon">
+                  <use href="#arrow-up-right"></use></svg
+              ></a>
+            </div>
+          </article>
+        </div>
+        <div class="subsection-heading">
+          <h3>Community highlights</h3>
+          <p>Posts from Persistent Systems and Google Cloud.</p>
+        </div>
+        <div class="post-grid">
+          <article class="post-card">
+            <span class="post-publisher"
+              ><span aria-hidden="true">in</span> Persistent Systems</span
+            >
+            <h4>From Semicolons to a Google Cloud win</h4>
+            <p>
+              Persistent’s post about how my Semicolons hackathon experience
+              carried into the Google Cloud competition.
+            </p>
+            <a
+              class="text-link"
+              href="https://www.linkedin.com/feed/update/urn:li:share:7034522317976133633/"
+              rel="noopener"
+              target="_blank"
+              >Read on LinkedIn
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-up-right"></use></svg
+            ></a>
+            <details
+              class="post-embed"
+              data-embed-src="https://www.linkedin.com/embed/feed/update/urn:li:share:7034522317976133633?collapsed=1"
+              data-embed-title="Persistent Systems: Palash and the Semicolons hackathon"
+              hidden=""
+            >
+              <summary>
+                View original post here <span aria-hidden="true">+</span>
+              </summary>
+              <div class="post-embed-content"></div>
+            </details>
+          </article>
+          <article class="post-card">
+            <span class="post-publisher"
+              ><span aria-hidden="true">in</span> Google Cloud</span
+            >
+            <h4>Celebrating solvers in India</h4>
+            <p>
+              Google Cloud’s #HumBanayenge spotlight on Team Zacharias and
+              building a solution together under time pressure.
+            </p>
+            <a
+              class="text-link"
+              href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7028233620934844417/"
+              rel="noopener"
+              target="_blank"
+              >Read on LinkedIn
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-up-right"></use></svg
+            ></a>
+            <details
+              class="post-embed"
+              data-embed-src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7028233620934844417?collapsed=1"
+              data-embed-title="Google Cloud: Celebrating solvers in India, Team Zacharias"
+              hidden=""
+            >
+              <summary>
+                View original post here <span aria-hidden="true">+</span>
+              </summary>
+              <div class="post-embed-content"></div>
+            </details>
+          </article>
+          <article class="post-card">
+            <span class="post-publisher"
+              ><span aria-hidden="true">in</span> Google Cloud</span
+            >
+            <h4>What the hackathon taught me</h4>
+            <p>
+              A Google Cloud feature on my experience in the winning team and
+              how it shaped my development as an engineer.
+            </p>
+            <a
+              class="text-link"
+              href="https://www.linkedin.com/feed/update/urn:li:activity:7030875831258267648/"
+              rel="noopener"
+              target="_blank"
+              >Read on LinkedIn
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-up-right"></use></svg
+            ></a>
+            <details
+              class="post-embed"
+              data-embed-src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7030875831258267648?collapsed=1"
+              data-embed-title="Google Cloud: Palash Thakur on the Next Big Thing Hackathon"
+              hidden=""
+            >
+              <summary>
+                View original post here <span aria-hidden="true">+</span>
+              </summary>
+              <div class="post-embed-content"></div>
+            </details>
+          </article>
+        </div>
+        <div class="publications">
+          <h3>Research publications</h3>
+          <a
+            href="https://bbrc.in/wp-content/uploads/2021/03/13_14-SPL-Galley-proof-115.pdf"
+            rel="noopener"
+            target="_blank"
+            ><span
+              ><strong>Traffic-sign detection for driverless cars</strong
+              ><span>Best Paper Award · ICESC-2020</span></span
+            ><svg aria-hidden="true" class="icon">
+              <use href="#arrow-up-right"></use></svg></a
+          ><a
+            href="https://link.springer.com/chapter/10.1007/978-981-19-8865-3_41"
+            rel="noopener"
+            target="_blank"
+            ><span
+              ><strong>Multimodal emotion recognition</strong
+              ><span>Springer · ICMEET-2023</span></span
+            ><svg aria-hidden="true" class="icon">
+              <use href="#arrow-up-right"></use></svg
+          ></a>
+        </div>
+      </section>
+      <section
+        aria-labelledby="about-title"
+        class="section section-tinted"
+        id="about"
+      >
+        <div class="shell about-grid">
+          <div>
+            <p class="eyebrow">About me</p>
+            <h2 id="about-title">
+              An engineer who cares about the wider context.
+            </h2>
+            <p class="about-lede">
+              I enjoy work that needs both technical depth and sound judgment:
+              understanding a problem, building a solution, and being able to
+              explain why it makes sense.
+            </p>
+            <p>
+              Client delivery taught me to think about the people implementing
+              and maintaining a system. Security work sharpened how I assess
+              evidence and document decisions. My current research adds another
+              perspective: making analysis useful to people who may never look
+              at the code.
+            </p>
+            <div class="toolbox" id="skills">
+              <h3>Tools I work with</h3>
+              <dl>
+                <div>
+                  <dt>Engineering</dt>
+                  <dd>Python, SQL, FastAPI, PostgreSQL, AWS, CI/CD</dd>
+                </div>
+                <div>
+                  <dt>Security</dt>
+                  <dd>IAM, OAuth 2.0, OIDC, Kubernetes, Helm</dd>
+                </div>
+                <div>
+                  <dt>Data &amp; AI</dt>
+                  <dd>pandas, RAG, FAISS, model routing, Power BI</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <aside aria-labelledby="education-title" class="education">
+            <h3 id="education-title">Education</h3>
+            <div>
+              <span class="education-date">Sep 2025 — Apr 2027 (expected)</span>
+              <h4>University of Ottawa</h4>
+              <p>MEng, Electrical &amp; Computer Engineering</p>
+              <p class="education-focus">
+                Design of Scalable Intelligent Systems
+              </p>
+              <span class="education-grade">CGPA 9.67 / 10</span>
+            </div>
+            <div>
+              <span class="education-date">Aug 2018 — May 2022</span>
+              <h4>Shri Ramdeobaba College of Engineering and Management</h4>
+              <p>BE, Electronics Engineering<br />Minor in Computer Science</p>
+              <span class="education-grade">CGPA 9.30 / 10</span>
+            </div>
+            <p class="education-note">
+              Continuing professional development in cloud architecture and
+              security.
+            </p>
+          </aside>
+        </div>
+      </section>
+      <section
+        aria-labelledby="contact-title"
+        class="contact-section shell"
+        id="contact"
+      >
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Get in touch.</h2>
+          <p>
+            I’m always interested in thoughtful conversations about technology,
+            security, research, and the problems teams are trying to solve.
+          </p>
+        </div>
+        <div class="contact-details">
+          <div class="email-row">
+            <a href="mailto:palasht75@gmail.com"
+              >palasht75@gmail.com
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-up-right"></use></svg></a
+            ><button
+              aria-label="Copy email address"
+              class="icon-button copy-email"
+              hidden=""
+              id="copyEmail"
+            >
+              <svg aria-hidden="true" class="icon">
+                <use href="#copy"></use>
+              </svg>
+            </button>
+          </div>
+          <p
+            aria-live="polite"
+            class="copy-status"
+            id="copyStatus"
+            role="status"
+          ></p>
+          <div class="contact-links">
+            <a
+              href="https://www.linkedin.com/in/palash-thakur-8b5a34193/"
+              rel="noopener"
+              target="_blank"
+              >LinkedIn
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-up-right"></use></svg></a
+            ><a
+              href="https://github.com/palasht75"
+              rel="noopener"
+              target="_blank"
+              >GitHub
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-up-right"></use></svg></a
+            ><a
+              download="Palash_Thakur_Resume.pdf"
+              href="/assets/Palash_Thakur_Resume.pdf"
+              >Download résumé
+              <svg aria-hidden="true" class="icon">
+                <use href="#arrow-down"></use></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer shell">
+      <p>
+        © <span id="year">2026</span> Palash Thakur
+        <span class="footer-location">· Ottawa, Canada</span>
+      </p>
+      <span class="updated">Updated September 2026</span
+      ><a class="text-link" href="#top">Back to top ↑</a>
+    </footer>
+    <a class="back-to-top" href="#top" aria-label="Back to top" hidden
+      ><svg class="icon" aria-hidden="true"><use href="#arrow-right"></use></svg
+    ></a>
+  </body>
 </html>
